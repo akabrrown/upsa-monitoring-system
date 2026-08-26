@@ -22,7 +22,7 @@ export async function getOrganizations(): Promise<OrganizationWithStats[]> {
 
   if (handlesError) throw new Error(`Failed to fetch handles: ${handlesError.message}`);
 
-  return orgs.map((org) => {
+  return orgs.map((org: any) => {
     const orgHandles = (handles ?? [])
       .filter((h) => h.org_id === org.id)
       .map((h) => ({
