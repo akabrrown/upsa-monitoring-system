@@ -24,7 +24,7 @@ export async function getPostsByOrg(
   if (handlesError) throw new Error(`Handles query failed: ${handlesError.message}`);
   if (!handles?.length) return { posts: [], total: 0, has_more: false };
 
-  const handleIds = handles.map((h) => h.id);
+  const handleIds = handles.map((h: any) => h.id);
 
   const { data: posts, error, count } = await supabase
     .from('posts')
@@ -62,7 +62,7 @@ export async function getLatestPosts(limit = 20): Promise<
 
   if (error) throw new Error(`Latest posts query failed: ${error.message}`);
 
-  return (data ?? []).map((p) => {
+  return (data ?? []).map((p: any) => {
     const sh = p.social_handles as {
       platform: string;
       handle: string | null;
@@ -92,7 +92,7 @@ export async function getUnnotifiedPosts(limit = 100): Promise<
 
   if (error) throw new Error(`Unnotified posts query failed: ${error.message}`);
 
-  return (data ?? []).map((p) => ({
+  return (data ?? []).map((p: any) => ({
     ...p,
     platform: (p.social_handles as { platform: string } | null)?.platform ?? '',
     org_id: (p.social_handles as { org_id: string } | null)?.org_id ?? '',
@@ -147,5 +147,5 @@ export async function getExistingPostIds(handleId: string): Promise<Set<string>>
     .order('scraped_at', { ascending: false })
     .limit(200);
 
-  return new Set((data ?? []).map((p) => p.platform_post_id));
+  return new Set((data ?? []).map((p: any) => p.platform_post_id));
 }

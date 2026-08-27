@@ -5,11 +5,15 @@ import { PLATFORM_CONFIG } from '@/lib/constants';
 
 // Configure Web Push with VAPID keys
 if (process.env.VAPID_PRIVATE_KEY && process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY) {
-  webpush.setVapidDetails(
-    'mailto:admin@voiceofupsa.com',
-    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
-    process.env.VAPID_PRIVATE_KEY
-  );
+  try {
+    webpush.setVapidDetails(
+      'mailto:admin@voiceofupsa.com',
+      process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
+      process.env.VAPID_PRIVATE_KEY
+    );
+  } catch (err) {
+    console.warn('Failed to configure web-push VAPID details (likely invalid key length). Push notifications will not work.');
+  }
 }
 
 export async function sendPushNotification(

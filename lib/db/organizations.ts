@@ -24,15 +24,15 @@ export async function getOrganizations(): Promise<OrganizationWithStats[]> {
 
   return orgs.map((org: any) => {
     const orgHandles = (handles ?? [])
-      .filter((h) => h.org_id === org.id)
-      .map((h) => ({
+      .filter((h: any) => h.org_id === org.id)
+      .map((h: any) => ({
         ...h,
         post_count: (h.posts as { count: number }[])?.[0]?.count ?? 0,
       }));
 
-    const totalPosts = orgHandles.reduce((sum, h) => sum + h.post_count, 0);
+    const totalPosts = orgHandles.reduce((sum: number, h: any) => sum + h.post_count, 0);
     const latestPostAt = orgHandles
-      .map((h) => h.last_post_at)
+      .map((h: any) => h.last_post_at)
       .filter(Boolean)
       .sort()
       .at(-1) ?? null;
@@ -64,14 +64,14 @@ export async function getOrgBySlug(slug: string): Promise<OrganizationWithStats 
     .eq('org_id', org.id)
     .eq('is_active', true);
 
-  const orgHandles = (handles ?? []).map((h) => ({
+  const orgHandles = (handles ?? []).map((h: any) => ({
     ...h,
     post_count: (h.posts as { count: number }[])?.[0]?.count ?? 0,
   }));
 
-  const totalPosts = orgHandles.reduce((sum, h) => sum + h.post_count, 0);
+  const totalPosts = orgHandles.reduce((sum: number, h: any) => sum + h.post_count, 0);
   const latestPostAt = orgHandles
-    .map((h) => h.last_post_at)
+    .map((h: any) => h.last_post_at)
     .filter(Boolean)
     .sort()
     .at(-1) ?? null;
